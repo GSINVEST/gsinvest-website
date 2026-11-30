@@ -86,17 +86,23 @@ export function robotsTxt() {
   return `User-agent: *\nAllow: /\n\n${ai}\n\nSitemap: ${abs("/sitemap.xml")}\n`;
 }
 
-export function sitemapXml(lastmod) {
+// Home pages carry zh/en alternates; blog pages are zh-Hant only for now.
+export function sitemapXml(lastmod, posts = []) {
   const links = Object.entries({ "zh-Hant": LOCALE_META.zh.path, en: LOCALE_META.en.path, "x-default": LOCALE_META.zh.path })
     .map(([lang, p]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${abs(p)}"/>`)
     .join("\n");
   const urls = Object.values(LOCALE_META)
     .map((m) => `  <url>\n    <loc>${abs(m.path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${links}\n  </url>`)
     .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
+  const blog = posts.length
+    ? [{ path: "/blog/", lastmod: posts.map((p) => p.lastmod).sort().at(-1) }, ...posts.map((p) => ({ path: p.urlPath, lastmod: p.lastmod }))]
+        .map((u) => `\n  <url>\n    <loc>${abs(u.path)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n  </url>`)
+        .join("")
+    : "";
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}${blog}\n</urlset>\n`;
 }
 
-export function llmsTxt() {
+export function llmsTxt(posts = []) {
   const a = ORG.address;
   return `# GS 創世紀國際投資 · Genesis International Capital
 
@@ -130,5 +136,5 @@ export function llmsTxt() {
 
 - [繁體中文首頁](${abs(LOCALE_META.zh.path)})
 - [English homepage](${abs(LOCALE_META.en.path)})
-`;
+${posts.length ? `- [技術分享](${abs("/blog/")})：工程與研究方法紀錄（繁體中文）\n\n## 技術分享文章 / Blog posts\n\n${posts.map((p) => `- [${p.title}](${abs(p.urlPath)})：${p.summary}`).join("\n")}\n` : ""}`;
 }

@@ -1,10 +1,15 @@
 // Tells IndexNow-enabled search engines (Bing and others) that the site's
 // pages changed. Run after a production deploy: node build/indexnow.mjs
+import { loadPosts } from "./blog-posts.mjs";
 import { INDEXNOW_KEY, LOCALE_META, SITE_URL } from "./seo.config.mjs";
 
 const host = new URL(SITE_URL).host;
 const keyLocation = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
-const urlList = Object.values(LOCALE_META).map((m) => SITE_URL + m.path);
+const posts = await loadPosts();
+const urlList = [
+  ...Object.values(LOCALE_META).map((m) => SITE_URL + m.path),
+  ...(posts.length ? [`${SITE_URL}/blog/`, ...posts.map((p) => SITE_URL + p.urlPath)] : []),
+];
 
 // The key file must be live before submitting; Pages can take a moment to serve a new deploy.
 async function waitForKey(attempts = 10) {
