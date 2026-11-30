@@ -16,7 +16,7 @@ const I18N = {
       milestones: "發展藍圖",
       contact: "聯絡我們",
       menu: "選單",
-      consult: "預約諮詢"
+      consult: "合作洽詢"
     },
     hero: {
       eyebrow: "GS Genesis · Est. 2025",
@@ -25,8 +25,8 @@ const I18N = {
       en: "Where Discipline Meets Conviction.",
       sub: "Genesis International Capital 是 2025 年成立於台中的金融科技新創，以 AI 驅動量化交易為核心。我們正在打造自主研發的交易系統，並堅持一個標準——所有策略，都必須以自有資金在實盤中證明自己。",
       cta1: "了解我們",
-      cta2: "預約諮詢",
-      ticker: ["AI 量化交易 · AI QUANT", "自營交易 · PROP TRADING", "AI 應用開發 · AI SOLUTIONS", "風險控制 · RISK MANAGEMENT"],
+      cta2: "合作洽詢",
+      ticker: ["AI 量化交易 · AI QUANT", "自有資金研究 · PRINCIPAL RESEARCH", "AI 應用開發 · AI SOLUTIONS", "風險控制 · RISK MANAGEMENT"],
       scroll: "向下探索 SCROLL"
     },
     about: {
@@ -36,7 +36,7 @@ const I18N = {
       titleSub: "成於紀律。",
       lead: "「創世紀」之名，源於我們對於資本市場的初心——在波動與不確定之中，建立屬於下一個世代的財富根基。",
       body1: "GS 創世紀國際投資（Genesis International Capital）是 2025 年成立的金融科技新創，總部位於台中，以 AI 驅動量化交易為核心。我們正在打造自主研發的交易系統，並堅持以內部實盤驗證——真實績效，是技術實力的唯一標準。",
-      body2: "從自營交易出發，我們正積極訓練 AI 量化模型實戰，並規劃兩大事業線：AI 整合解決方案與 AI 應用產品，持續推進 AI 技術在金融領域的商業落地。",
+      body2: "從自有資金的投資研究出發，我們正積極訓練 AI 量化模型實戰，並規劃兩大事業線：AI 整合解決方案與 AI 應用產品，持續推進 AI 技術在金融領域的商業落地。",
       stats: [{
         num: "2025",
         unit: "年",
@@ -50,20 +50,20 @@ const I18N = {
         unit: "+",
         label: "團隊持續擴編"
       }, {
-        num: "24",
-        unit: "/7",
-        label: "全球市場監控"
+        num: "3",
+        unit: "",
+        label: "核心部門"
       }]
     },
     services: {
       num: "02 / SERVICES",
       title: "業務範圍",
       titleEn: "What We Trade.",
-      lead: "從股票、期貨與海外股票的自營交易，到 AI 應用軟體開發與顧問服務，GS 創世紀以 AI 為核心，覆蓋交易、軟體與顧問三大領域。",
+      lead: "從股票、期貨與海外股票的自有資金投資研究，到 AI 應用軟體與工程顧問，GS 創世紀以 AI 為核心，覆蓋投資研究、軟體與工程三大領域。",
       items: [{
-        en: "Proprietary Trading",
-        zh: "自營交易",
-        desc: "以公司自有資金進行股票、期貨與海外股票自營交易，搭配嚴謹的風險控制，以內部實盤驗證為交易準則。"
+        en: "Principal Investment Research",
+        zh: "自有資金投資研究",
+        desc: "以公司自有資金進行股票、期貨與海外股票的投資研究與交易，搭配嚴謹的風險控制，以內部實盤驗證為準則；不對外受託，也不提供投資建議。"
       }, {
         en: "AI Quant Strategies",
         zh: "AI 量化策略",
@@ -73,9 +73,9 @@ const I18N = {
         zh: "AI 整合解決方案",
         desc: "開發各類 AI 應用軟體、AI 程式撰寫與輔助程式工具，推進 AI 技術在金融領域的商業落地。"
       }, {
-        en: "Financial Advisory",
-        zh: "金融顧問",
-        desc: "提供金融與企業管理顧問服務，協助客戶導入量化方法與 AI 工具，建立可驗證的決策流程。"
+        en: "AI & Data Engineering Consulting",
+        zh: "AI 與資料工程顧問",
+        desc: "協助企業導入 AI 工作平台、資料管線與可驗證的工程流程；不涉及有價證券之分析意見或推介建議。"
       }]
     },
     philosophy: {
@@ -113,7 +113,7 @@ const I18N = {
         init: "T",
         name: "交易部門",
         role: "Trading Desk",
-        bio: "股票、期貨與海外股票自營交易，於嚴謹風控下實盤執行。"
+        bio: "以自有資金進行股票、期貨與海外股票交易，於嚴謹風控下實盤執行。"
       }, {
         init: "S",
         name: "策略部門",
@@ -148,7 +148,7 @@ const I18N = {
       items: [{
         year: "2025",
         title: "公司成立",
-        desc: "GS 創世紀國際投資於台中成立，以自營交易為核心業務啟動運營。"
+        desc: "GS 創世紀國際投資於台中成立，以自有資金投資研究為核心業務啟動運營。"
       }, {
         year: "2025",
         title: "AI 原生開發",
@@ -176,7 +176,7 @@ const I18N = {
       title: "預約",
       titleEm: "對話",
       titleEn: "Begin a Conversation.",
-      lead: "若您是潛在合作夥伴或希望深入了解 GS 創世紀的策略框架，歡迎透過以下方式直接與我們聯繫。",
+      lead: "若您是潛在合作夥伴、對我們的研究方法與工程實踐有興趣，或希望加入團隊，歡迎透過以下方式直接與我們聯繫。",
       info: [{
         label: "Address",
         val: "台中市北屯區后庄路 41 號 10 樓-41",
@@ -201,7 +201,7 @@ const I18N = {
       copy: "© 2026 GS Genesis International Investment Co., Ltd. All rights reserved.",
       built: "台中 · 台灣"
     },
-    disclaimer: "本網站所載內容僅供一般資訊用途，不構成任何投資建議、招攬或要約。投資涉及風險，過去績效不代表未來表現。做出任何投資決策前，請諮詢合格專業顧問。"
+    disclaimer: "本網站所載內容僅供一般資訊用途，不構成任何投資建議、招攬或要約。本公司非證券投資顧問事業，不提供投資建議，亦不受託管理資產。投資涉及風險，過去績效不代表未來表現。做出任何投資決策前，請諮詢合格專業顧問。"
   },
   en: {
     locale: "en",
@@ -214,7 +214,7 @@ const I18N = {
       milestones: "Roadmap",
       contact: "Contact",
       menu: "Menu",
-      consult: "Book a Call"
+      consult: "Get in Touch"
     },
     hero: {
       eyebrow: "GS Genesis · Est. 2025",
@@ -223,8 +223,8 @@ const I18N = {
       en: "Where Discipline Meets Conviction.",
       sub: "Genesis International Capital is a fintech startup founded in Taichung in 2025, built around AI-driven quantitative trading. We are building our own trading systems to one standard — every strategy must prove itself with our own capital in live markets.",
       cta1: "Discover Genesis",
-      cta2: "Book a Call",
-      ticker: ["AI QUANT TRADING", "PROPRIETARY TRADING", "AI SOLUTIONS", "RISK MANAGEMENT"],
+      cta2: "Get in Touch",
+      ticker: ["AI QUANT TRADING", "PRINCIPAL RESEARCH", "AI SOLUTIONS", "RISK MANAGEMENT"],
       scroll: "SCROLL TO EXPLORE"
     },
     about: {
@@ -234,7 +234,7 @@ const I18N = {
       titleSub: "Run with discipline.",
       lead: "We named the firm Genesis because every disciplined return compounds from one principled decision — the origin of generational capital.",
       body1: "GS Genesis (Genesis International Capital) is a fintech startup founded in Taichung in 2025, built around AI-driven quantitative trading. We are building our trading systems in-house, to one standard: real performance, proven with our own capital in live markets.",
-      body2: "Starting from a proprietary trading core, we are training our AI quant models in live markets and planning two business lines — AI integration solutions and AI application products — to bring AI to commercial reality in finance.",
+      body2: "Starting from principal investment research with our own capital, we are training our AI quant models in live markets and planning two business lines — AI integration solutions and AI application products — to bring AI to commercial reality in finance.",
       stats: [{
         num: "2025",
         unit: "",
@@ -248,20 +248,20 @@ const I18N = {
         unit: "+",
         label: "Team — and growing"
       }, {
-        num: "24",
-        unit: "/7",
-        label: "Global market coverage"
+        num: "3",
+        unit: "",
+        label: "Core teams"
       }]
     },
     services: {
       num: "02 / SERVICES",
       title: "What we trade.",
       titleEn: "Services.",
-      lead: "From proprietary trading in equities, futures and overseas stocks to AI software and advisory, Genesis builds everything around one core: AI.",
+      lead: "From principal investment research in equities, futures and overseas stocks to AI software and engineering consulting, Genesis builds everything around one core: AI.",
       items: [{
-        en: "Proprietary Trading",
-        zh: "Prop Desk",
-        desc: "Trading the firm's own capital across equities, futures and overseas stocks — under strict risk control, with live validation as the standard for every strategy."
+        en: "Principal Investment Research",
+        zh: "Principal",
+        desc: "Researching and trading the firm's own capital across equities, futures and overseas stocks — under strict risk control, with live validation as the standard for every strategy. We do not manage money for others or give investment advice."
       }, {
         en: "AI Quant Strategies",
         zh: "AI Quant",
@@ -271,9 +271,9 @@ const I18N = {
         zh: "AI Apps",
         desc: "AI application software, AI-assisted programming and developer tooling — bringing AI to commercial reality in finance."
       }, {
-        en: "Financial Advisory",
-        zh: "Advisory",
-        desc: "Financial and management consulting that helps clients adopt quantitative methods and AI tools with auditable decision processes."
+        en: "AI & Data Engineering Consulting",
+        zh: "Engineering",
+        desc: "Helping companies adopt AI work platforms, data pipelines and verifiable engineering processes — never analysis or recommendations on securities."
       }]
     },
     philosophy: {
@@ -310,7 +310,7 @@ const I18N = {
       }, {
         init: "T",
         name: "Trading Desk",
-        role: "Proprietary Trading",
+        role: "Principal Trading",
         bio: "Equities, futures and overseas stocks — live execution under strict risk control."
       }, {
         init: "S",
@@ -346,7 +346,7 @@ const I18N = {
       items: [{
         year: "2025",
         title: "Firm founded",
-        desc: "Genesis is established in Taichung with proprietary trading as the core business."
+        desc: "Genesis is established in Taichung with principal investment research as the core business."
       }, {
         year: "2025",
         title: "AI-native from day one",
@@ -374,7 +374,7 @@ const I18N = {
       title: "Begin a",
       titleEm: "conversation",
       titleEn: "Contact.",
-      lead: "If you are a potential partner or would like to learn more about the Genesis framework, reach us directly through the channels below.",
+      lead: "If you are a potential partner, are interested in our research methods and engineering practice, or would like to join the team, reach us directly through the channels below.",
       info: [{
         label: "Address",
         val: "10F.-41, No. 41, Houzhuang Rd.,\nBeitun Dist., Taichung, Taiwan",
@@ -399,7 +399,7 @@ const I18N = {
       copy: "© 2026 GS Genesis International Investment Co., Ltd. All rights reserved.",
       built: "Taichung · Taiwan"
     },
-    disclaimer: "The contents of this website are for general information only and do not constitute investment advice, solicitation or offer of any kind. Investing involves risk; past performance is no guarantee of future results. Please consult a qualified professional before making any investment decision."
+    disclaimer: "The contents of this website are for general information only and do not constitute investment advice, solicitation or offer of any kind. Genesis is not a licensed securities investment advisory enterprise; we do not provide investment advice or manage assets on behalf of others. Investing involves risk; past performance is no guarantee of future results. Please consult a qualified professional before making any investment decision."
   }
 };
 window.I18N = I18N;

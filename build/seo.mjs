@@ -108,7 +108,8 @@ export function llmsTxt() {
 - 品牌：${ORG.alternateNames.join("、")}
 - 成立：${ORG.foundingDate} 年，總部位於台灣台中
 - 核心：以 AI 驅動量化交易，自主研發交易系統；所有策略皆以自有資金於實盤驗證
-- 業務：股票、期貨與海外股票之自營交易；AI 應用軟體開發與顧問服務
+- 業務：以自有資金進行股票、期貨與海外股票之投資研究；AI 應用軟體開發與 AI 工程顧問
+- 本公司非證券投資顧問事業，不提供投資建議，亦不受託管理資產
 - 團隊：AI 部門、交易部門、策略部門
 
 ## Company profile (English)
@@ -116,7 +117,8 @@ export function llmsTxt() {
 - Legal name: ${ORG.legalNameEn}
 - Founded in ${ORG.foundingDate}, headquartered in Taichung, Taiwan
 - Focus: AI-driven quantitative trading on in-house systems, proven with the firm's own capital
-- Business lines: proprietary trading (equities, futures, overseas stocks); AI software development and advisory
+- Business lines: principal investment research with the firm's own capital (equities, futures, overseas stocks); AI software development and engineering consulting
+- Not a licensed securities investment advisory enterprise; no investment advice, no asset management for others
 - Website content is for general information only and does not constitute investment advice
 
 ## 聯絡方式 / Contact
