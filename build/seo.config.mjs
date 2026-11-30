@@ -28,7 +28,7 @@ export const LOCALE_META = {
     ogLocale: "zh_TW",
     title: "GS 創世紀國際投資｜台中 AI 量化交易金融科技公司",
     description:
-      "GS 創世紀國際投資（Genesis International Capital）是 2025 年成立於台中的金融科技公司，以 AI 驅動量化交易為核心，自主研發交易系統，所有策略皆以自有資金於實盤驗證；業務涵蓋自營交易、AI 應用軟體開發與顧問服務。",
+      "GS 創世紀國際投資（Genesis International Capital）是 2025 年成立於台中的金融科技公司，以 AI 驅動量化交易為核心，自主研發交易系統，所有策略皆以自有資金於實盤驗證；業務涵蓋自有資金投資研究、AI 應用軟體開發與 AI 工程顧問；不對外受託，也不提供投資建議。",
   },
   en: {
     path: "/en/",
