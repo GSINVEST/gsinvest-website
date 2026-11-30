@@ -61,6 +61,15 @@ function validate(data, file) {
   for (const k of ["date", "updated"]) {
     if (data[k] && !DATE.test(data[k])) throw new Error(`${file}: ${k} must be YYYY-MM-DD`);
   }
+  const strings = (k) => Array.isArray(data[k]) && data[k].every((v) => typeof v === "string" && v);
+  const pairs = (k, keys) => Array.isArray(data[k]) && data[k].every((v) => typeof v === "object" && keys.every((x) => v[x]));
+  if (!strings("tldr")) throw new Error(`${file}: tldr must be a list of non-empty strings`);
+  for (const k of ["tags", "keywords"]) if (k in data && !strings(k)) throw new Error(`${file}: ${k} must be a list of strings`);
+  if ("faq" in data && !pairs("faq", ["q", "a"])) throw new Error(`${file}: each faq item needs q and a`);
+  if ("references" in data && !pairs("references", ["title", "url"])) throw new Error(`${file}: each reference needs title and url`);
+  for (const r of data.references || []) {
+    if (!/^https?:\/\//.test(r.url)) throw new Error(`${file}: reference url must start with http(s)://: ${r.url}`);
+  }
   for (const k of ["status", "approved_tech", "approved_manager", "notes"]) {
     if (k in data) throw new Error(`${file}: drafts-only field "${k}" must not be published (use tools/publish.py)`);
   }

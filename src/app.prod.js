@@ -1418,7 +1418,7 @@ function Nav({
   }, l.label)), React.createElement("a", {
     href: "/blog/",
     className: "nav-link",
-    lang: "zh-Hant"
+    hrefLang: "zh-Hant"
   }, t.nav.blog), React.createElement("div", {
     className: "lang-toggle lang-keep"
   }, React.createElement("button", {
@@ -1458,7 +1458,7 @@ function Nav({
     "aria-hidden": "true"
   }, PAGES[l.id].num))), React.createElement("a", {
     href: "/blog/",
-    lang: "zh-Hant"
+    hrefLang: "zh-Hant"
   }, React.createElement("span", null, t.nav.blog), React.createElement("span", {
     className: "num",
     "aria-hidden": "true"

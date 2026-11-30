@@ -95,20 +95,18 @@ function indexGraph(posts) {
   };
 }
 
-// Serif headings come from a Google Fonts subset of only the characters used
-// in headings (titles, h2/h3); body text uses the visitor's system CJK font so
-// a long article does not pull a multi-hundred-kilobyte font.
-function headingChars(posts) {
+// Serif headings come from a Google Fonts subset of only the characters in
+// that page's headings; body text uses the visitor's system CJK font so a long
+// article does not pull a multi-hundred-kilobyte font. Per page, so the
+// subset URL does not grow with the number of posts.
+const CHROME_HEADINGS = `${BLOG_META.heading}常見問題參考資料創世紀國際投資TL;DR`;
+function fontText(headings) {
   const chars = new Set();
   for (let c = 0x20; c < 0x7f; c++) chars.add(String.fromCharCode(c));
-  const add = (s) => { for (const ch of s) if (ch.codePointAt(0) > 0x7f) chars.add(ch); };
-  add(BLOG_META.heading + "常見問題參考資料最新文章創世紀國際投資技術分享");
-  for (const p of posts) {
-    add(p.title);
-    for (const m of p.body.matchAll(/^#{2,3}\s+(.+)$/gm)) add(m[1]);
-  }
+  for (const s of [CHROME_HEADINGS, ...headings]) for (const ch of s) if (ch.codePointAt(0) > 0x7f) chars.add(ch);
   return encodeURIComponent([...chars].sort().join(""));
 }
+const postHeadings = (p) => [p.title, ...[...p.body.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => m[1]), ...list(p.faq).map((f) => f.q)];
 
 function head({ title, description, urlPath, ogType, graph, fontText }) {
   const url = abs(urlPath);
@@ -231,7 +229,7 @@ function renderBody(md) {
   return marked.parse(md, { gfm: true }).replace(/<table>/g, '<div class="table"><table>').replace(/<\/table>/g, "</table></div>");
 }
 
-function postPage(post, fontText) {
+function postPage(post) {
   const faq = list(post.faq);
   const refs = list(post.references);
   const inner = `${crumbs([["首頁", "/"], [BLOG_META.heading, BLOG_PATH], [post.title]])}
@@ -248,7 +246,7 @@ ${refs.length ? `<section class="refs" aria-labelledby="refs"><h2 id="refs">參�
   return `<!DOCTYPE html>
 <html lang="${post.lang}">
 <head>
-${head({ title: `${post.title}｜GS 創世紀國際投資`, description: post.summary, urlPath: post.urlPath, ogType: "article", graph: postGraph(post), fontText })}
+${head({ title: `${post.title}｜GS 創世紀國際投資`, description: post.summary, urlPath: post.urlPath, ogType: "article", graph: postGraph(post), fontText: fontText(postHeadings(post)) })}
 <meta property="article:published_time" content="${isoDate(post.date)}" />
 <meta property="article:modified_time" content="${isoDate(post.lastmod)}" />
 </head>
@@ -259,7 +257,7 @@ ${chrome("post", inner)}
 `;
 }
 
-function indexPage(posts, fontText) {
+function indexPage(posts) {
   const items = posts
     .map(
       (p) => `<li><p class="meta">${dateLine(p)}${tagList(p.tags)}</p><h2><a href="${p.urlPath}">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p></li>`,
@@ -268,14 +266,14 @@ function indexPage(posts, fontText) {
   const inner = `${crumbs([["首頁", "/"], [BLOG_META.heading]])}
 <h1>${BLOG_META.heading}</h1>
 <p class="lead">${esc(BLOG_META.description)}</p>
-<ul class="posts">
+${posts.length ? `<ul class="posts">
 ${items}
-</ul>
+</ul>` : `<p>文章整理中，敬請期待。</p>`}
 <p class="note">${DISCLAIMER}</p>`;
   return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-${head({ title: BLOG_META.title, description: BLOG_META.description, urlPath: BLOG_PATH, ogType: "website", graph: indexGraph(posts), fontText })}
+${head({ title: BLOG_META.title, description: BLOG_META.description, urlPath: BLOG_PATH, ogType: "website", graph: indexGraph(posts), fontText: fontText(posts.map((p) => p.title)) })}
 </head>
 <body>
 ${chrome("blog", inner)}
@@ -313,17 +311,16 @@ ${entries}
 }
 
 // Writes dist/blog/** and returns the posts, so sitemap and llms.txt can list them.
+// The index is written even with no posts, because the home navigation links to it.
 export async function buildBlog(distDir) {
   const posts = await loadPosts();
-  if (!posts.length) return posts;
-  const fontText = headingChars(posts);
   const blogDir = path.join(distDir, "blog");
   await mkdir(blogDir, { recursive: true });
-  await writeFile(path.join(blogDir, "index.html"), indexPage(posts, fontText));
+  await writeFile(path.join(blogDir, "index.html"), indexPage(posts));
   await writeFile(path.join(blogDir, "feed.xml"), atomFeed(posts));
   for (const post of posts) {
     await mkdir(path.join(blogDir, post.slug), { recursive: true });
-    await writeFile(path.join(blogDir, post.slug, "index.html"), postPage(post, fontText));
+    await writeFile(path.join(blogDir, post.slug, "index.html"), postPage(post));
   }
   return posts;
 }

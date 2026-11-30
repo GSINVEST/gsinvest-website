@@ -86,5 +86,6 @@ test("home navigation links to the blog on desktop and in the mobile menu", asyn
   for (const file of ["dist/index.html", "dist/en/index.html"]) {
     const page = await openStatic(browser, file);
     await expect(page.locator('.nav-links a[href="/blog/"]'), file).toHaveCount(1);
+    await expect(page.locator('#mobile-menu a[href="/blog/"]'), file).toHaveCount(1);
   }
 });
