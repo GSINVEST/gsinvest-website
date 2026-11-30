@@ -1515,7 +1515,7 @@ function Pager({
   goTo,
   locale
 }) {
-  const labels = locale === "zh" ? ["首頁", t.nav.about, t.nav.services, t.nav.philosophy, t.nav.team, t.nav.space, t.nav.milestones, t.nav.contact] : ["Home", "About", "Services", "Philosophy", "Team", "Our Space", "Roadmap", "Contact"];
+  const labels = locale === "zh" ? ["首頁", t.nav.about, t.nav.services, t.nav.philosophy, t.nav.team, t.nav.space, t.nav.milestones, t.nav.contact] : ["Home", t.nav.about, t.nav.services, t.nav.philosophy, t.nav.team, t.nav.space, t.nav.milestones, t.nav.contact];
   return React.createElement("div", {
     className: "pager",
     role: "navigation"
