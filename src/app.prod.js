@@ -15,6 +15,7 @@ const I18N = {
       space: "辦公環境",
       milestones: "發展藍圖",
       contact: "聯絡我們",
+      blog: "技術分享",
       menu: "選單",
       consult: "合作洽詢"
     },
@@ -213,6 +214,7 @@ const I18N = {
       space: "Our Space",
       milestones: "Roadmap",
       contact: "Contact",
+      blog: "Blog",
       menu: "Menu",
       consult: "Get in Touch"
     },
@@ -1413,7 +1415,11 @@ function Nav({
       e.preventDefault();
       goTo(l.id);
     }
-  }, l.label)), React.createElement("div", {
+  }, l.label)), React.createElement("a", {
+    href: "/blog/",
+    className: "nav-link",
+    hrefLang: "zh-Hant"
+  }, t.nav.blog), React.createElement("div", {
     className: "lang-toggle lang-keep"
   }, React.createElement("button", {
     className: `lang-btn ${locale === "zh" ? "active" : ""}`,
@@ -1450,7 +1456,13 @@ function Nav({
   }, React.createElement("span", null, l.label), React.createElement("span", {
     className: "num",
     "aria-hidden": "true"
-  }, PAGES[l.id].num)))));
+  }, PAGES[l.id].num))), React.createElement("a", {
+    href: "/blog/",
+    hrefLang: "zh-Hant"
+  }, React.createElement("span", null, t.nav.blog), React.createElement("span", {
+    className: "num",
+    "aria-hidden": "true"
+  }, "↗"))));
 }
 function Pager({
   t,

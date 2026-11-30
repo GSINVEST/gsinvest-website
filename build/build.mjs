@@ -3,11 +3,13 @@
 //   2. minify the application bundle
 //   3. write the HTML shell for each locale
 //   4. prerender each locale into its shell and add SEO <head> tags
-//   5. write robots.txt, sitemap.xml and llms.txt
+//   5. write the static blog pages and feed (build/blog.mjs)
+//   6. write robots.txt, sitemap.xml and llms.txt
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
+import { buildBlog } from "./blog.mjs";
 import { buildIcons } from "./icons.mjs";
 import { buildImages } from "./images.mjs";
 import { prerender } from "./prerender.mjs";
@@ -81,14 +83,15 @@ export async function build() {
   await prerender(DIST, {
     transformHtml: (html, locale) => html.replace(/<title>[^<]*<\/title>/, renderHead(locale.key)),
   });
-  await writeSeoFiles();
+  const posts = await buildBlog(DIST);
+  await writeSeoFiles(posts);
 }
 
-async function writeSeoFiles() {
+async function writeSeoFiles(posts) {
   const today = new Date().toISOString().slice(0, 10);
   await writeFile(path.join(DIST, "robots.txt"), robotsTxt());
-  await writeFile(path.join(DIST, "sitemap.xml"), sitemapXml(today));
-  await writeFile(path.join(DIST, "llms.txt"), llmsTxt());
+  await writeFile(path.join(DIST, "sitemap.xml"), sitemapXml(today, posts));
+  await writeFile(path.join(DIST, "llms.txt"), llmsTxt(posts));
   await writeFile(path.join(DIST, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 }
 
