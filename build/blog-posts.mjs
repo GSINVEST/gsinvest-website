@@ -53,10 +53,10 @@ export function parseFrontmatter(head, file) {
   return data;
 }
 
-function validate(data, file) {
+function validate(data, file, suffix = ".md") {
   const missing = REQUIRED.filter((k) => !data[k] || (Array.isArray(data[k]) && !data[k].length));
   if (missing.length) throw new Error(`${file}: missing required field(s): ${missing.join(", ")}`);
-  if (`${data.slug}.md` !== file) throw new Error(`${file}: slug "${data.slug}" must match the file name`);
+  if (`${data.slug}${suffix}` !== file) throw new Error(`${file}: slug "${data.slug}" must match the file name`);
   if (!/^[a-z0-9-]+$/.test(data.slug)) throw new Error(`${file}: slug must be lowercase letters, digits and "-"`);
   for (const k of ["date", "updated"]) {
     if (data[k] && !DATE.test(data[k])) throw new Error(`${file}: ${k} must be YYYY-MM-DD`);
@@ -96,4 +96,41 @@ export async function loadPosts(dir = BLOG_DIR) {
     posts.push({ ...data, body: m[2], urlPath: `${BLOG_PATH}${data.slug}/`, lastmod: data.updated || data.date });
   }
   return posts.sort((a, b) => (a.date === b.date ? a.slug.localeCompare(b.slug) : a.date < b.date ? 1 : -1));
+}
+
+// Content pages (content/pages/<slug>.md and <slug>.en.md), served at /<slug>/
+// and /en/<slug>/. Every page must exist in both languages so hreflang pairs
+// are always complete.
+export const PAGES_DIR = path.join(ROOT, "content", "pages");
+export const pagePath = (slug, lang) => (lang === "en" ? `/en/${slug}/` : `/${slug}/`);
+
+export async function loadPages(dir = PAGES_DIR) {
+  let files;
+  try {
+    files = (await readdir(dir)).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
+  } catch (err) {
+    if (err.code === "ENOENT") return [];
+    throw err;
+  }
+  const pages = [];
+  for (const file of files.sort()) {
+    const en = file.endsWith(".en.md");
+    const text = await readFile(path.join(dir, file), "utf8");
+    const m = text.match(FM);
+    if (!m) throw new Error(`${file}: missing --- frontmatter ---`);
+    const data = parseFrontmatter(m[1], file);
+    validate(data, file, en ? ".en.md" : ".md");
+    const lang = en ? "en" : "zh-Hant";
+    if (data.lang !== lang) throw new Error(`${file}: lang must be ${lang}`);
+    if (en && data.translation_of !== data.slug) throw new Error(`${file}: translation_of must be "${data.slug}"`);
+    pages.push({ ...data, body: m[2], urlPath: pagePath(data.slug, lang), lastmod: data.updated || data.date });
+  }
+  for (const p of pages) {
+    const other = p.lang === "en" ? "zh-Hant" : "en";
+    if (!pages.some((q) => q.slug === p.slug && q.lang === other)) {
+      throw new Error(`${p.slug}: missing the ${other} version (content/pages/${p.slug}${other === "en" ? ".en" : ""}.md)`);
+    }
+  }
+  // Chinese first within each slug, so listings read zh then en.
+  return pages.sort((a, b) => a.slug.localeCompare(b.slug) || (a.lang === "en") - (b.lang === "en"));
 }

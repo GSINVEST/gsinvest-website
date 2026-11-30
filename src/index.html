@@ -347,6 +347,16 @@
   /* Eight links plus the language toggle: tighten the gap before labels would wrap. */
   @media (max-width: 1280px) { .nav-links { gap: 22px; } }
   .nav-logo-text, .nav-link { white-space: nowrap; }
+
+  /* "Read more" links from home sections to their full pages */
+  .more-row { margin-top: 36px; display: flex; }
+  .more-row.center { justify-content: center; }
+  .more-link {
+    font-family: var(--sans-zh); font-size: 14px; letter-spacing: 0.08em;
+    color: var(--gold); text-decoration: none;
+    border-bottom: 1px solid var(--line); padding: 6px 0;
+  }
+  .more-link:hover, .more-link:focus-visible { color: var(--gold-hi); border-color: var(--gold); }
   .nav-link {
     font-family: var(--sans-zh);
     font-size: 13px;

@@ -10,7 +10,7 @@ const I18N = {
     nav: {
       about: "關於我們",
       services: "業務範圍",
-      philosophy: "投資哲學",
+      philosophy: "研究原則",
       team: "經營團隊",
       space: "辦公環境",
       milestones: "發展藍圖",
@@ -36,7 +36,7 @@ const I18N = {
       titleEm: "Genesis.",
       titleSub: "成於紀律。",
       lead: "「創世紀」之名，源於我們對於資本市場的初心——在波動與不確定之中，建立屬於下一個世代的財富根基。",
-      body1: "GS 創世紀國際投資（Genesis International Capital）是 2025 年成立的金融科技新創，總部位於台中，以 AI 驅動量化交易為核心。我們正在打造自主研發的交易系統，並堅持以內部實盤驗證——真實績效，是技術實力的唯一標準。",
+      body1: "GS 創世紀國際投資（Genesis International Capital）是 2025 年成立的金融科技新創，總部位於台中，以 AI 驅動量化交易為核心。我們自行開發交易與研究系統，每個研究假說都要先通過事先訂好的門檻，再以自有資金在實盤中驗證。",
       body2: "從自有資金的投資研究出發，我們正積極訓練 AI 量化模型實戰，並規劃兩大事業線：AI 整合解決方案與 AI 應用產品，持續推進 AI 技術在金融領域的商業落地。",
       stats: [{
         num: "2025",
@@ -60,19 +60,23 @@ const I18N = {
       num: "02 / SERVICES",
       title: "業務範圍",
       titleEn: "What We Trade.",
+      more: {
+        label: "完整業務說明",
+        href: "/business/"
+      },
       lead: "從股票、期貨與海外股票的自有資金投資研究，到 AI 應用軟體與工程顧問，GS 創世紀以 AI 為核心，覆蓋投資研究、軟體與工程三大領域。",
       items: [{
         en: "Principal Investment Research",
         zh: "自有資金投資研究",
         desc: "以公司自有資金進行股票、期貨與海外股票的投資研究與交易，搭配嚴謹的風險控制，以內部實盤驗證為準則；不對外受託，也不提供投資建議。"
       }, {
-        en: "AI Quant Strategies",
-        zh: "AI 量化策略",
-        desc: "正在自主研發 AI 量化模型與輔助交易軟體，持續以實戰訓練模型——真實績效是技術實力的唯一標準。"
+        en: "AI Engineering Platform",
+        zh: "AI 工程平台",
+        desc: "自行開發的 AI 工作平台 Genesis Deck：流程寫成技能、完成回報要附驗證資料、AI 與算力成本合在一張帳上，公司內部每天使用。"
       }, {
-        en: "AI Solutions & Applications",
-        zh: "AI 整合解決方案",
-        desc: "開發各類 AI 應用軟體、AI 程式撰寫與輔助程式工具，推進 AI 技術在金融領域的商業落地。"
+        en: "Data Engineering",
+        zh: "資料工程",
+        desc: "研究用的分層資料湖、每日資料更新稽核與前視偏差防護；第三方資料只在授權範圍內供內部研究使用。"
       }, {
         en: "AI & Data Engineering Consulting",
         zh: "AI 與資料工程顧問",
@@ -80,9 +84,13 @@ const I18N = {
       }]
     },
     philosophy: {
-      num: "03 / PHILOSOPHY",
-      title: "投資哲學",
-      titleEn: "How We Think.",
+      num: "03 / PRINCIPLES",
+      title: "研究原則",
+      titleEn: "How We Research.",
+      more: {
+        label: "五條研究原則",
+        href: "/principles/"
+      },
       quote1: "以 AI 驅動交易，",
       quote2: "以實盤驗證實力，",
       quote3: "以人才創造未來。",
@@ -93,7 +101,7 @@ const I18N = {
       }, {
         en: "Proven Live",
         zh: "實盤驗證",
-        desc: "所有策略與系統，都必須以自有資金通過實盤驗證——真實績效是技術實力的唯一標準。"
+        desc: "每個假說先通過事先訂好的門檻、成本壓測與樣本外檢驗，才以自有資金小規模上線；過程全程留存紀錄，可供稽核。"
       }, {
         en: "People First",
         zh: "以人為本",
@@ -145,7 +153,11 @@ const I18N = {
       num: "06 / ROADMAP",
       title: "發展藍圖",
       titleEn: "The Road Ahead.",
-      lead: "2025 年，我們從一張交易桌出發。這是我們正在走、以及接下來要走的路。",
+      more: {
+        label: "完整發展藍圖",
+        href: "/roadmap/"
+      },
+      lead: "2025 年，我們從一張交易桌出發。以下是已完成的里程碑與接下來的方向；未來項目是方向，不是承諾。",
       items: [{
         year: "2025",
         title: "公司成立",
@@ -156,20 +168,20 @@ const I18N = {
         desc: "從第一天起，軟體即由 AI Agent 撰寫——擴充、優化與 Review 是工程核心。"
       }, {
         year: "2026",
-        title: "模型實戰訓練",
-        desc: "AI 量化模型持續以實盤訓練，以自有資金累積經過驗證的真實績效。"
+        title: "Genesis Deck 全面使用",
+        desc: "自行開發的 AI 工程平台在公司內部全面使用，完成回報必須附上驗證資料。"
       }, {
         year: "2026",
-        title: "交易系統自主化",
-        desc: "完成自主研發交易系統建置，覆蓋股票、期貨與海外股票市場。"
+        title: "研究與資料基礎設施",
+        desc: "分層資料湖與每日更新稽核上線；研究關卡與風控關卡寫進系統。"
       }, {
         year: "2027",
-        title: "AI 整合解決方案",
-        desc: "將內部驗證的 AI 能力產品化，推出企業級整合解決方案。"
+        title: "專業服務業試點",
+        desc: "規劃以 Genesis Deck 為基礎，與專業服務業進行平台試點。"
       }, {
         year: "2027+",
-        title: "AI 應用產品線",
-        desc: "拓展各類 AI 應用產品，打造下一代智慧金融基礎設施。"
+        title: "AI 科學計算",
+        desc: "以 AI 輔助的科學計算研究，例如材料與流體模擬。"
       }]
     },
     contact: {
@@ -209,7 +221,7 @@ const I18N = {
     nav: {
       about: "About",
       services: "Services",
-      philosophy: "Philosophy",
+      philosophy: "Principles",
       team: "Team",
       space: "Our Space",
       milestones: "Roadmap",
@@ -235,7 +247,7 @@ const I18N = {
       titleEm: "Genesis.",
       titleSub: "Run with discipline.",
       lead: "We named the firm Genesis because every disciplined return compounds from one principled decision — the origin of generational capital.",
-      body1: "GS Genesis (Genesis International Capital) is a fintech startup founded in Taichung in 2025, built around AI-driven quantitative trading. We are building our trading systems in-house, to one standard: real performance, proven with our own capital in live markets.",
+      body1: "GS Genesis (Genesis International Capital) is a fintech startup founded in Taichung in 2025, built around AI-driven quantitative trading. We build our trading and research systems in-house, and every hypothesis must pass gates set in advance before it is proven with our own capital in live markets.",
       body2: "Starting from principal investment research with our own capital, we are training our AI quant models in live markets and planning two business lines — AI integration solutions and AI application products — to bring AI to commercial reality in finance.",
       stats: [{
         num: "2025",
@@ -259,19 +271,23 @@ const I18N = {
       num: "02 / SERVICES",
       title: "What we trade.",
       titleEn: "Services.",
+      more: {
+        label: "What we do, in full",
+        href: "/en/business/"
+      },
       lead: "From principal investment research in equities, futures and overseas stocks to AI software and engineering consulting, Genesis builds everything around one core: AI.",
       items: [{
         en: "Principal Investment Research",
         zh: "Principal",
         desc: "Researching and trading the firm's own capital across equities, futures and overseas stocks — under strict risk control, with live validation as the standard for every strategy. We do not manage money for others or give investment advice."
       }, {
-        en: "AI Quant Strategies",
-        zh: "AI Quant",
-        desc: "Developing our own AI quant models and trading-assist software, trained in live markets — real performance is the only standard of technical strength."
+        en: "AI Engineering Platform",
+        zh: "Genesis Deck",
+        desc: "Genesis Deck, the AI work platform we build and use every day: workflows written as skills, evidence required for every \"done\", and AI and compute costs on one ledger."
       }, {
-        en: "AI Solutions & Applications",
-        zh: "AI Apps",
-        desc: "AI application software, AI-assisted programming and developer tooling — bringing AI to commercial reality in finance."
+        en: "Data Engineering",
+        zh: "Data",
+        desc: "A layered research data lake with daily freshness checks and guards against look-ahead bias; third-party data is used internally within its licence."
       }, {
         en: "AI & Data Engineering Consulting",
         zh: "Engineering",
@@ -279,9 +295,13 @@ const I18N = {
       }]
     },
     philosophy: {
-      num: "03 / PHILOSOPHY",
-      title: "How we think.",
-      titleEn: "Philosophy.",
+      num: "03 / PRINCIPLES",
+      title: "How we research.",
+      titleEn: "Principles.",
+      more: {
+        label: "All five principles",
+        href: "/en/principles/"
+      },
       quote1: "AI drives the trade.",
       quote2: "Live markets prove it.",
       quote3: "People build the future.",
@@ -292,7 +312,7 @@ const I18N = {
       }, {
         en: "Proven Live",
         zh: "Live",
-        desc: "Every strategy and system must prove itself with our own capital in live markets — real performance is the only proof."
+        desc: "Each hypothesis passes gates set in advance, cost stress tests and out-of-sample checks before it goes live at small size with our own capital; every step is recorded for audit."
       }, {
         en: "People First",
         zh: "People",
@@ -344,7 +364,11 @@ const I18N = {
       num: "06 / ROADMAP",
       title: "The road ahead.",
       titleEn: "Roadmap.",
-      lead: "Founded in 2025 — one trading desk, and a clear path forward.",
+      more: {
+        label: "Full roadmap",
+        href: "/en/roadmap/"
+      },
+      lead: "Founded in 2025 with one trading desk. Below are the milestones we have reached and where we are heading; future items are directions, not commitments.",
       items: [{
         year: "2025",
         title: "Firm founded",
@@ -355,20 +379,20 @@ const I18N = {
         desc: "Software is written by AI agents from the start — scaling, optimization and review are the engineering core."
       }, {
         year: "2026",
-        title: "Models go live",
-        desc: "AI quant models train in live markets, building a verified track record with our own capital."
+        title: "Genesis Deck firm-wide",
+        desc: "Our AI engineering platform is used across the firm, and every \"done\" report must include evidence."
       }, {
         year: "2026",
-        title: "In-house systems",
-        desc: "Self-developed trading systems cover equities, futures and overseas stock markets."
+        title: "Research infrastructure",
+        desc: "A layered data lake with daily freshness checks; research and risk gates built into the system."
       }, {
         year: "2027",
-        title: "AI solutions",
-        desc: "Internally proven AI capabilities are productized into enterprise integration solutions."
+        title: "Professional-services pilot",
+        desc: "A planned Genesis Deck pilot with professional-services firms."
       }, {
         year: "2027+",
-        title: "AI product lines",
-        desc: "AI application products expand — building the next generation of intelligent financial infrastructure."
+        title: "AI for science",
+        desc: "Research into AI-assisted scientific computing, such as materials and fluid simulation."
       }]
     },
     contact: {
@@ -1046,7 +1070,14 @@ function Services({
     className: "en"
   }, item.zh), React.createElement("p", null, item.desc), React.createElement("div", {
     className: "arrow-bottom"
-  }, "\u2192"))))));
+  }, "\u2192")))), React.createElement("div", {
+    className: "more-row"
+  }, React.createElement("a", {
+    className: "more-link",
+    href: t.services.more.href
+  }, t.services.more.label, React.createElement("span", {
+    "aria-hidden": "true"
+  }, " \u2192")))));
 }
 function Philosophy({
   t,
@@ -1082,7 +1113,14 @@ function Philosophy({
     goldColor: goldColor
   })), React.createElement("h3", null, p.en), React.createElement("div", {
     className: "en"
-  }, "\u2014 ", p.zh, " \u2014"), React.createElement("p", null, p.desc))))));
+  }, "\u2014 ", p.zh, " \u2014"), React.createElement("p", null, p.desc)))), React.createElement("div", {
+    className: "more-row center"
+  }, React.createElement("a", {
+    className: "more-link",
+    href: t.philosophy.more.href
+  }, t.philosophy.more.label, React.createElement("span", {
+    "aria-hidden": "true"
+  }, " \u2192")))));
 }
 function Team({
   t
@@ -1216,7 +1254,14 @@ function Milestones({
     className: "ms-dot"
   }), React.createElement("div", {
     className: "ms-body"
-  }, React.createElement("h3", null, item.title), React.createElement("p", null, item.desc)))))));
+  }, React.createElement("h3", null, item.title), React.createElement("p", null, item.desc))))), React.createElement("div", {
+    className: "more-row"
+  }, React.createElement("a", {
+    className: "more-link",
+    href: t.milestones.more.href
+  }, t.milestones.more.label, React.createElement("span", {
+    "aria-hidden": "true"
+  }, " \u2192")))));
 }
 function Contact({
   t
