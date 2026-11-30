@@ -1,12 +1,14 @@
 // Tells IndexNow-enabled search engines (Bing and others) that the site's
 // pages changed. Run after a production deploy: node build/indexnow.mjs
-import { loadPosts } from "./blog-posts.mjs";
+import { loadPages, loadPosts } from "./blog-posts.mjs";
 import { INDEXNOW_KEY, LOCALE_META, SITE_URL } from "./seo.config.mjs";
 
 const host = new URL(SITE_URL).host;
 const keyLocation = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 const posts = await loadPosts();
+const pages = await loadPages();
 const urlList = [
+  ...pages.map((p) => SITE_URL + p.urlPath),
   ...Object.values(LOCALE_META).map((m) => SITE_URL + m.path),
   ...(posts.length ? [`${SITE_URL}/blog/`, ...posts.map((p) => SITE_URL + p.urlPath)] : []),
 ];

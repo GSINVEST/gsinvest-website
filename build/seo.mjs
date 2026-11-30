@@ -87,7 +87,7 @@ export function robotsTxt() {
 }
 
 // Home pages carry zh/en alternates; blog pages are zh-Hant only for now.
-export function sitemapXml(lastmod, posts = []) {
+export function sitemapXml(lastmod, posts = [], pages = []) {
   const links = Object.entries({ "zh-Hant": LOCALE_META.zh.path, en: LOCALE_META.en.path, "x-default": LOCALE_META.zh.path })
     .map(([lang, p]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${abs(p)}"/>`)
     .join("\n");
@@ -99,10 +99,21 @@ export function sitemapXml(lastmod, posts = []) {
         .map((u) => `\n  <url>\n    <loc>${abs(u.path)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n  </url>`)
         .join("")
     : "";
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}${blog}\n</urlset>\n`;
+  // Content pages exist in both languages; each entry lists both plus x-default.
+  const pageUrls = pages
+    .map((p) => {
+      const pair = pages.filter((q) => q.slug === p.slug);
+      const zh = pair.find((q) => q.lang === "zh-Hant").urlPath;
+      const alts = [...pair.map((q) => [q.lang, q.urlPath]), ["x-default", zh]]
+        .map(([hl, u]) => `    <xhtml:link rel="alternate" hreflang="${hl}" href="${abs(u)}"/>`)
+        .join("\n");
+      return `\n  <url>\n    <loc>${abs(p.urlPath)}</loc>\n    <lastmod>${p.lastmod}</lastmod>\n${alts}\n  </url>`;
+    })
+    .join("");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}${pageUrls}${blog}\n</urlset>\n`;
 }
 
-export function llmsTxt(posts = []) {
+export function llmsTxt(posts = [], pages = []) {
   const a = ORG.address;
   return `# GS 創世紀國際投資 · Genesis International Capital
 
@@ -138,5 +149,5 @@ export function llmsTxt(posts = []) {
 
 - [繁體中文首頁](${abs(LOCALE_META.zh.path)})
 - [English homepage](${abs(LOCALE_META.en.path)})
-${posts.length ? `- [技術分享](${abs("/blog/")})：工程與研究方法紀錄（繁體中文）\n\n## 技術分享文章 / Blog posts\n\n${posts.map((p) => `- [${p.title}](${abs(p.urlPath)})：${p.summary}`).join("\n")}\n` : ""}`;
+${pages.map((p) => `- [${p.title}](${abs(p.urlPath)})：${p.summary}`).join("\n")}${pages.length ? "\n" : ""}${posts.length ? `- [技術分享](${abs("/blog/")})：工程與研究方法紀錄（繁體中文）\n\n## 技術分享文章 / Blog posts\n\n${posts.map((p) => `- [${p.title}](${abs(p.urlPath)})：${p.summary}`).join("\n")}\n` : ""}`;
 }

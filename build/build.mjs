@@ -10,6 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 import { buildBlog } from "./blog.mjs";
+import { buildPages } from "./pages.mjs";
 import { buildIcons } from "./icons.mjs";
 import { buildImages } from "./images.mjs";
 import { prerender } from "./prerender.mjs";
@@ -84,14 +85,15 @@ export async function build() {
     transformHtml: (html, locale) => html.replace(/<title>[^<]*<\/title>/, renderHead(locale.key)),
   });
   const posts = await buildBlog(DIST);
-  await writeSeoFiles(posts);
+  const pages = await buildPages(DIST);
+  await writeSeoFiles(posts, pages);
 }
 
-async function writeSeoFiles(posts) {
+async function writeSeoFiles(posts, pages) {
   const today = new Date().toISOString().slice(0, 10);
   await writeFile(path.join(DIST, "robots.txt"), robotsTxt());
-  await writeFile(path.join(DIST, "sitemap.xml"), sitemapXml(today, posts));
-  await writeFile(path.join(DIST, "llms.txt"), llmsTxt(posts));
+  await writeFile(path.join(DIST, "sitemap.xml"), sitemapXml(today, posts, pages));
+  await writeFile(path.join(DIST, "llms.txt"), llmsTxt(posts, pages));
   await writeFile(path.join(DIST, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
 }
 
