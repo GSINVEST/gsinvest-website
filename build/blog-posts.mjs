@@ -70,6 +70,7 @@ function validate(data, file, suffix = ".md") {
   for (const r of data.references || []) {
     if (!/^https?:\/\//.test(r.url)) throw new Error(`${file}: reference url must start with http(s)://: ${r.url}`);
   }
+  if ("people" in data && !pairs("people", ["name", "title"])) throw new Error(`${file}: each people item needs name and title`);
   for (const k of ["status", "approved_tech", "approved_manager", "notes"]) {
     if (k in data) throw new Error(`${file}: drafts-only field "${k}" must not be published (use tools/publish.py)`);
   }

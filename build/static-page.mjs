@@ -36,6 +36,7 @@ export const NAV = {
       ["business", "業務範圍", "/business/"],
       ["principles", "研究原則", "/principles/"],
       ["roadmap", "發展藍圖", "/roadmap/"],
+      ["team", "團隊", "/team/"],
       ["blog", "技術分享", "/blog/"],
     ],
     faq: "常見問題",
@@ -50,6 +51,7 @@ export const NAV = {
       ["business", "What we do", "/en/business/"],
       ["principles", "Principles", "/en/principles/"],
       ["roadmap", "Roadmap", "/en/roadmap/"],
+      ["team", "Team", "/en/team/"],
       ["blog", "Blog", "/blog/", "zh-Hant"],
     ],
     faq: "FAQ",
@@ -202,6 +204,14 @@ h1{font-size:clamp(28px,4.6vw,40px);margin-bottom:18px;letter-spacing:.02em}
 .refs{margin-top:48px}
 .refs ol{padding-left:1.4em;font-size:15px}
 .refs li{margin:6px 0;word-break:break-word}
+.people{margin:0 0 40px}
+.people h2{font-size:24px;margin-bottom:16px}
+.people ul{list-style:none}
+.person{border:1px solid var(--line);padding:20px 24px;margin:0 0 16px}
+.person-name{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.person-name span{font-size:16px;font-weight:400;color:var(--ink-dim);margin-left:10px}
+.person-title{color:var(--gold);margin:4px 0 10px}
+.person-org{display:flex;flex-direction:column;font-size:15px;color:var(--ink-dim);line-height:1.6}
 .note{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-dim)}
 .posts{list-style:none;margin-top:40px}
 .posts li{border-top:1px solid var(--line-soft);padding:28px 0}
