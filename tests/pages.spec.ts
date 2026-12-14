@@ -17,9 +17,32 @@ const variants = slugs.flatMap((slug) => [
 const ldNodes = async (page) =>
   (await page.locator('script[type="application/ld+json"]').allTextContents()).flatMap((b) => JSON.parse(b)["@graph"]);
 
-test("business, principles and roadmap pages exist", () => {
-  expect(slugs.sort()).toEqual(["business", "principles", "roadmap"]);
+test("business, principles, roadmap and team pages exist", () => {
+  expect(slugs.sort()).toEqual(["business", "principles", "roadmap", "team"]);
 });
+
+// The team page is the public proof a service platform checks: one page, no
+// login, showing a member's name, title and the company's legal names together.
+for (const [file, lang] of [["dist/team/index.html", "zh-Hant"], ["dist/en/team/index.html", "en"]]) {
+  test(`team page ${file} shows name, title and both legal names together`, async ({ browser }) => {
+    const { ORGANIZATION } = await import("../build/seo.config.mjs");
+    const page = await openStatic(browser, file);
+    const person = page.locator(".people .person");
+    await expect(person).toHaveCount(1);
+    await expect(person.locator(".person-name")).toContainText(lang === "en" ? "Ting-Kai Kuo" : "郭庭愷");
+    await expect(person.locator(".person-name")).toContainText(lang === "en" ? "郭庭愷" : "Ting-Kai Kuo");
+    await expect(person.locator(".person-org")).toContainText(ORGANIZATION.legalNameEn);
+    await expect(person.locator(".person-org")).toContainText(ORGANIZATION.legalNameZh);
+    // Prose and summary name the company the same way as the card.
+    await expect(page.locator(".prose")).toContainText(lang === "en" ? ORGANIZATION.legalNameEn : ORGANIZATION.legalNameZh);
+    const nodes = await ldNodes(page);
+    const people = nodes.filter((n) => n["@type"] === "Person");
+    expect(people).toHaveLength(1);
+    expect(people[0].jobTitle).toBe(await person.locator(".person-title").innerText());
+    expect(people[0].worksFor).toEqual({ "@id": `${SITE}/#organization` });
+    await expect(page.locator(`header nav a[aria-current="page"]`)).toHaveAttribute("href", lang === "en" ? "/en/team/" : "/team/");
+  });
+}
 
 for (const v of variants) {
   test.describe(`page ${v.path}`, () => {
